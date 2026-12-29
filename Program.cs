@@ -549,40 +549,40 @@ namespace PYVS_MeltshopDataCollector
                 msgData += "0";                                         //strand number (not use)
                 msgData += "1";                                         //Repeating count (default 1)
 
-                msgData += Math.Max(0, msg.eafEE_pre).ToString("D8");                //EAF Preparation step electric energy
-                msgData += Math.Max(0, msg.eafEE_melt1).ToString("D8");              //EAF Melting 1 step electric energy
-                msgData += Math.Max(0, msg.eafEE_melt2).ToString("D8");              //EAF Melting 2 step electric energy
-                msgData += Math.Max(0, msg.eafEE_melt3).ToString("D8");              //EAF Melting 3 step electric energy
-                msgData += Math.Max(0, msg.eafEE_meltExtra).ToString("D8");          //EAF Melting Extra step electric energy
-                msgData += Math.Max(0, msg.eafEE_ref).ToString("D8");                //EAF Refining step electric energy
+                msgData += FixedDigits(msg.eafEE_pre, 1, 8, "eafEE_pre");                //EAF Preparation step electric energy
+                msgData += FixedDigits(msg.eafEE_melt1, 1, 8, "eafEE_melt1");              //EAF Melting 1 step electric energy
+                msgData += FixedDigits(msg.eafEE_melt2, 1, 8, "eafEE_melt2");              //EAF Melting 2 step electric energy
+                msgData += FixedDigits(msg.eafEE_melt3, 1, 8, "eafEE_melt3");              //EAF Melting 3 step electric energy
+                msgData += FixedDigits(msg.eafEE_meltExtra, 1, 8, "eafEE_meltExtra");          //EAF Melting Extra step electric energy
+                msgData += FixedDigits(msg.eafEE_ref, 1, 8, "eafEE_ref");                //EAF Refining step electric energy
 
-                msgData += Math.Max(0, msg.eafModuleFuel_pre).ToString("D4");        //EAF Preparation step total module fuel(NG)
-                msgData += Math.Max(0, msg.eafModuleFuel_melt1).ToString("D4");      //EAF Melting 1 step total module fuel(NG)
-                msgData += Math.Max(0, msg.eafModuleFuel_melt2).ToString("D4");      //EAF Melting 2 step total module fuel(NG)
-                msgData += Math.Max(0, msg.eafModuleFuel_melt3).ToString("D4");      //EAF Melting 3 step total module fuel(NG)
-                msgData += Math.Max(0, msg.eafModuleFuel_meltExtra).ToString("D4");  //EAF Melting Extra step total module fuel(NG)
-                msgData += Math.Max(0, msg.eafModuleFuel_ref).ToString("D4");        //EAF Refining step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_pre, 1, 4, "eafModuleFuel_pre");        //EAF Preparation step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_melt1, 1, 4, "eafModuleFuel_melt1");      //EAF Melting 1 step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_melt2, 1, 4, "eafModuleFuel_melt2");      //EAF Melting 2 step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_melt3, 1, 4, "eafModuleFuel_melt3");      //EAF Melting 3 step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_meltExtra, 1, 4, "eafModuleFuel_meltExtra");  //EAF Melting Extra step total module fuel(NG)
+                msgData += FixedDigits(msg.eafModuleFuel_ref, 1, 4, "eafModuleFuel_ref");        //EAF Refining step total module fuel(NG)
 
-                msgData += Math.Max(0, msg.eafLadleWaitTime).ToString("D6");         //EAF Ladle wait time
-                msgData += Math.Max(0, msg.eafTiltBackTon).ToString("D4");           //EAF Hot Heel weight
+                msgData += FixedDigits(msg.eafLadleWaitTime, 1, 6, "eafLadleWaitTime");         //EAF Ladle wait time
+                msgData += FixedDigits(msg.eafTiltBackTon, 1, 4, "eafTiltBackTon");           //EAF Hot Heel weight
 
                 msgData += msg.EAF_SAMPLE_TIME1.ToString().PadRight(14);            //EAF Sampling datetime
-                msgData += Math.Max(0, ((int)msg.EAF_SAMPLE_TEMP1)).ToString("D4");              //EAF Sampling Temperature
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_OXYGEN1 * 100))).ToString("D6");    //EAF Sampling Oxygen
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_CARBON1 * 1000))).ToString("D6");   //EAF Sampling Carbon
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_ENERGY1 * 1000))).ToString("D6");   //EAF Sampling Energy
+                msgData += FixedDigits(msg.EAF_SAMPLE_TEMP1, 1, 4, "EAF_SAMPLE_TEMP1");              //EAF Sampling Temperature
+                msgData += FixedDigits(msg.EAF_SAMPLE_OXYGEN1, 100, 6, "EAF_SAMPLE_OXYGEN1");    //EAF Sampling Oxygen
+                msgData += FixedDigits(msg.EAF_SAMPLE_CARBON1, 1000, 6, "EAF_SAMPLE_CARBON1");   //EAF Sampling Carbon
+                msgData += FixedDigits(msg.EAF_SAMPLE_ENERGY1, 1, 6, "EAF_SAMPLE_ENERGY1");   //EAF Sampling Energy
 
                 msgData += msg.EAF_SAMPLE_TIME2.ToString().PadRight(14);            //EAF Sampling datetime
-                msgData += Math.Max(0, ((int)msg.EAF_SAMPLE_TEMP2)).ToString("D4");              //EAF Sampling Temperature
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_OXYGEN2 * 100))).ToString("D6");    //EAF Sampling Oxygen
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_CARBON2 * 1000))).ToString("D6");   //EAF Sampling Carbon
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_ENERGY2 * 1000))).ToString("D6");   //EAF Sampling Energy
+                msgData += FixedDigits(msg.EAF_SAMPLE_TEMP2, 1, 4, "EAF_SAMPLE_TEMP2");              //EAF Sampling Temperature
+                msgData += FixedDigits(msg.EAF_SAMPLE_OXYGEN2, 100, 6, "EAF_SAMPLE_OXYGEN2");    //EAF Sampling Oxygen
+                msgData += FixedDigits(msg.EAF_SAMPLE_CARBON2, 1000, 6, "EAF_SAMPLE_CARBON2");   //EAF Sampling Carbon
+                msgData += FixedDigits(msg.EAF_SAMPLE_ENERGY2, 1, 6, "EAF_SAMPLE_ENERGY2");   //EAF Sampling Energy
 
                 msgData += msg.EAF_SAMPLE_TIME3.ToString().PadRight(14);            //EAF Sampling datetime
-                msgData += Math.Max(0, ((int)msg.EAF_SAMPLE_TEMP3)).ToString("D4");              //EAF Sampling Temperature
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_OXYGEN3 * 100))).ToString("D6");    //EAF Sampling Oxygen
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_CARBON3 * 1000))).ToString("D6");   //EAF Sampling Carbon
-                msgData += Math.Max(0, ((int)(msg.EAF_SAMPLE_ENERGY3 * 1000))).ToString("D6");   //EAF Sampling Energy
+                msgData += FixedDigits(msg.EAF_SAMPLE_TEMP3, 1, 4, "EAF_SAMPLE_TEMP3");              //EAF Sampling Temperature
+                msgData += FixedDigits(msg.EAF_SAMPLE_OXYGEN3, 100, 6, "EAF_SAMPLE_OXYGEN3");    //EAF Sampling Oxygen
+                msgData += FixedDigits(msg.EAF_SAMPLE_CARBON3, 1000, 6, "EAF_SAMPLE_CARBON3");   //EAF Sampling Carbon
+                msgData += FixedDigits(msg.EAF_SAMPLE_ENERGY3, 1, 6, "EAF_SAMPLE_ENERGY3");   //EAF Sampling Energy
 
                 // Insert database
                 flag = InsertInterfaceMessage(msgHead, msgData, "M20RL029", "RM20L02_01");
@@ -618,17 +618,17 @@ namespace PYVS_MeltshopDataCollector
                 msgData += FixedRightPad(msg.seq.ToString(), 1);            //Repeating count
                 msgData += FixedRightPad(msg.NUM_OF_TREATMENT.ToString(), 1);
 
-                msgData += Math.Max(0, ((int)msg.REFINING_TIME)).ToString("D6");                //refining time
-                msgData += Math.Max(0, ((int)msg.LF_POWER_ONTIME)).ToString("D6");              //power on time
-                msgData += Math.Max(0, ((int)msg.ENERGY_TOTAL)).ToString("D6");                 //
-                msgData += Math.Max(0, ((int)msg.STIRRING_PLUG1_AR_TIME)).ToString("D6");
-                msgData += Math.Max(0, ((int)(msg.STIRRING_PLUG1_AR_CON * 100))).ToString("D6");
+                msgData += FixedDigits(msg.REFINING_TIME, 1, 6, "REFINING_TIME");                //refining time
+                msgData += FixedDigits(msg.LF_POWER_ONTIME, 1, 6, "LF_POWER_ONTIME");              //power on time
+                msgData += FixedDigits(msg.ENERGY_TOTAL, 1, 6, "ENERGY_TOTAL");                 //total energy
+                msgData += FixedDigits(msg.STIRRING_PLUG1_AR_TIME, 1, 6, "STIRRING_PLUG1_AR_TIME"); //stirring time
+                msgData += FixedDigits(msg.STIRRING_PLUG1_AR_CON, 100, 6, "STIRRING_PLUG1_AR_CON"); //stirring concentration
 
-                msgData += Math.Max(0, ((int)msg.STIRRING_PLUG2_AR_TIME)).ToString("D6");
-                msgData += Math.Max(0, ((int)(msg.STIRRING_PLUG2_AR_CON * 100))).ToString("D6");
+                msgData += FixedDigits(msg.STIRRING_PLUG2_AR_TIME, 1, 6, "STIRRING_PLUG2_AR_TIME"); //stirring time
+                msgData += FixedDigits(msg.STIRRING_PLUG2_AR_CON, 100, 6, "STIRRING_PLUG2_AR_CON"); //stirring concentration
 
-                msgData += Math.Max(0, ((int)msg.START_SLAG_WGT)).ToString("D6");
-                msgData += Math.Max(0, ((int)msg.FINAL_SLAG_WGT)).ToString("D6");
+                msgData += FixedDigits(msg.START_SLAG_WGT, 1, 6, "START_SLAG_WGT"); //start slag weight
+                msgData += FixedDigits(msg.FINAL_SLAG_WGT, 1, 6, "FINAL_SLAG_WGT"); //final slag weight
 
                 // Insert database
                 flag = InsertInterfaceMessage(msgHead, msgData, "M20RL045", "RM20L04_01");
@@ -663,7 +663,7 @@ namespace PYVS_MeltshopDataCollector
                     cmd.ExecuteNonQuery();
                     flag = true;
                 }
-                _log.Debug(" --- MES sent ==> sql[{0}]", sql);
+                _log.Debug(" --- MES sent ==> sql[{0}] / header={1}, msgCode={2}, interfaceId={3}", sql, header, msgCode, interfaceId);
             }
             catch (Exception ex)
             {
@@ -695,6 +695,37 @@ namespace PYVS_MeltshopDataCollector
         {
             string s = value ?? string.Empty;
             return s.Length > length ? s.Substring(0, length) : s.PadRight(length);
+        }
+
+
+        // FixedDigits method to format a double value into a fixed-width string with scaling and clamping
+        private static string FixedDigits(double rawValue, double scale, int width, string fieldName = null)
+        {
+            long max = (long)Math.Pow(10, width) - 1;
+            double scaledDouble = rawValue * scale;
+
+            if (double.IsNaN(scaledDouble) || double.IsInfinity(scaledDouble))
+            {
+                if (!string.IsNullOrEmpty(fieldName))
+                    _log.Warn("Invalid numeric value clamped to 0. field={0}, raw={1}", fieldName, rawValue);
+                return new string('0', width);
+            }
+
+            long scaled = (long)scaledDouble;
+            if (scaled < 0)
+            {
+                if (!string.IsNullOrEmpty(fieldName))
+                    _log.Warn("Negative value clamped to 0. field={0}, raw={1}", fieldName, rawValue);
+                scaled = 0;
+            }
+            else if (scaled > max)
+            {
+                if (!string.IsNullOrEmpty(fieldName))
+                    _log.Warn("Value overflow clamped. field={0}, raw={1}, scaled={2}, max={3}", fieldName, rawValue, scaled, max);
+                scaled = max;
+            }
+
+            return scaled.ToString().PadLeft(width, '0');
         }
     }
 }

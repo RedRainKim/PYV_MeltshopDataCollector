@@ -35,7 +35,6 @@
               "ViewState": "AgIAAEoAAAAAAAAAAAAcwGIAAAApAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T09:51:48.513Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -44,9 +43,9 @@
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Dev\\PYV_MeltshopDataCollector\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "D:\\Dev\\PYV_MeltshopDataCollector\\Program.cs*",
-              "RelativeToolTip": "Program.cs*",
-              "ViewState": "AgIAADsCAAAAAAAAAAAqwFoCAAAPAAAAAAAAAA==",
+              "ToolTip": "D:\\Dev\\PYV_MeltshopDataCollector\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAB8CAAAAAAAAAAAcwEYCAAB2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-23T09:51:48.614Z",
               "EditorCaption": "",
